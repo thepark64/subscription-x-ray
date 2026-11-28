@@ -366,18 +366,14 @@ describe("SEO metadata routes", () => {
       expect(content).toContain('rel="noopener noreferrer"');
     }
 
-    for (const slug of [
-      "identify-nach-emandate",
-      "recurring-card-payments",
-      "read-bank-statements",
-      "debit-card-recurring-payments",
-      "calculate-monthly-subscription-spending",
-      "bank-statement-privacy-security",
-    ]) {
+    expect(guideLayout).toContain('"@type": "FAQPage"');
+
+    for (const guide of GUIDES) {
       const content = readFileSync(
-        path.join(process.cwd(), "app/guides", slug, "page.tsx"),
+        path.join(process.cwd(), "app/guides", guide.slug, "page.tsx"),
         "utf8"
       );
+      expect(content).toContain("const FAQ_ITEMS");
       expect(content).toContain("faqItems={FAQ_ITEMS}");
     }
   }, 15000);
