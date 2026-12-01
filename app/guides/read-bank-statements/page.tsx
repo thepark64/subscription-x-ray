@@ -229,6 +229,31 @@ export default function ReadBankStatementsPage() {
         <Link href="/guides/find-hidden-subscriptions">
           our guide to finding hidden subscriptions
         </Link>
+        . For official UPI and recurring clearing rules or dispute escalation in
+        India, refer to{" "}
+        <a
+          href="https://www.npci.org.in/product/myupi.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NPCI MyUPI
+        </a>
+        ,{" "}
+        <a
+          href="https://upihelp.npci.org.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NPCI UPI Help
+        </a>
+        , and the{" "}
+        <a
+          href="https://cms.rbi.org.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          RBI Complaint Management System (CMS)
+        </a>
         .
       </p>
 

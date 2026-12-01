@@ -14,6 +14,10 @@ const FAQ_ITEMS: GuideFaqItem[] = [
     q: "Does cancelling a NACH e-Mandate cancel my loan or subscription?",
     a: "No. Cancelling a NACH mandate only stops automatic bank debits. Any active loan EMI, insurance policy, or service contract remains valid until closed with the lender or merchant.",
   },
+  {
+    q: "How do I check my NACH mandate status online?",
+    a: "NPCI's central Mandate Management System is institutional-only, so retail users check live NACH status inside their bank's NetBanking or mobile app under E-Mandates or Standing Instructions using the 20-character UMRN, or inside their lender, insurer, or mutual fund portal.",
+  },
 ];
 
 export const metadata: Metadata = {
@@ -222,6 +226,51 @@ export default function IdentifyNachEmandatePage() {
         </li>
       </ol>
 
+      <h2>How to check your NACH mandate status online</h2>
+      <p>
+        NPCI operates the central NACH Mandate Management System (MMS) between
+        sponsor banks and destination banks rather than as a public retail login
+        portal. To verify whether a NACH e-Mandate is still active, paused, or
+        cancelled:
+      </p>
+      <ol>
+        <li>
+          <strong>Open your bank&apos;s NetBanking or mobile app:</strong> Look
+          under <em>E-Mandates</em>, <em>NACH Mandates</em>, or{" "}
+          <em>Standing Instructions</em> to view active UMRNs, cap amounts, and
+          mandate validity dates.
+        </li>
+        <li>
+          <strong>Match the 20-character UMRN:</strong> Compare the UMRN shown
+          inside your bank dashboard against the debit entry in your statement.
+        </li>
+        <li>
+          <strong>Check the sponsor biller or lender portal:</strong> Mutual
+          fund AMCs, insurers, and NBFCs also display e-Mandate status under
+          auto-pay or repayment settings.
+        </li>
+        <li>
+          <strong>Escalate unresolved unauthorized NACH debits:</strong> If an
+          unauthorized NACH debit persists after written bank notice, consult{" "}
+          <a
+            href="https://www.npci.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NPCI official NACH documentation
+          </a>{" "}
+          or escalate via the{" "}
+          <a
+            href="https://cms.rbi.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            RBI Complaint Management System (CMS)
+          </a>
+          .
+        </li>
+      </ol>
+
       <p>
         To inspect your full multi-month statement quickly, run a local browser
         scan in <Link href="/scanner">Subscription X-Ray</Link>, which
@@ -236,22 +285,12 @@ export default function IdentifyNachEmandatePage() {
 
       <h2>Frequently asked questions</h2>
       <div className="guide-faq-list">
-        <div className="guide-faq-item">
-          <h3>Is NACH the same as UPI AutoPay?</h3>
-          <p>
-            No. Both are operated by NPCI, but UPI AutoPay executes over UPI
-            handles inside UPI apps, whereas NACH / e-Mandates operate directly
-            between bank accounts using an account-level UMRN.
-          </p>
-        </div>
-        <div className="guide-faq-item">
-          <h3>Does cancelling a NACH e-Mandate cancel my loan or subscription?</h3>
-          <p>
-            No. Cancelling a NACH mandate only stops automatic bank debits. Any
-            active loan EMI, insurance policy, or service contract remains valid
-            until closed with the lender or merchant.
-          </p>
-        </div>
+        {FAQ_ITEMS.map((item) => (
+          <div className="guide-faq-item" key={item.q}>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
       </div>
     </GuideLayout>
   );

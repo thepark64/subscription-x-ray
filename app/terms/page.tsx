@@ -134,7 +134,6 @@ export default function TermsPage() {
               <Link href="/guides">Guides</Link>
               <Link href="/about">About</Link>
               <Link href="/contact">Contact</Link>
-              <Link href="/login">Sign in</Link>
               <Link href="/privacy">Privacy Policy</Link>
               <Link href="/refund">Refund Policy</Link>
             </nav>

@@ -141,7 +141,25 @@ export default function BankStatementPrivacySecurityPage() {
           Use our privacy-safe share summary export or CSV checklist when sharing
           totals, and review our{" "}
           <Link href="/privacy">Privacy Policy</Link> or{" "}
-          <Link href="/how-it-works">How It Works architecture</Link> anytime.
+          <Link href="/how-it-works">How It Works architecture</Link> anytime. If
+          you suspect an unauthorized debit or phishing attempt on your bank or
+          UPI account, report it immediately to your bank and escalate through{" "}
+          <a
+            href="https://upihelp.npci.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NPCI UPI Help
+          </a>{" "}
+          or the{" "}
+          <a
+            href="https://cms.rbi.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            RBI Complaint Management System (CMS)
+          </a>
+          .
         </li>
       </ol>
 

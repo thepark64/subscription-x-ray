@@ -44,15 +44,15 @@ const FAQ_ITEMS: GuideFaqItem[] = [
     a: "Yes. Password unlocking runs locally via our browser PDF worker (pdf.worker.min.mjs). Neither your PDF file nor your PDF password leaves your browser or gets sent to external servers.",
   },
   {
-    q: "What if my HDFC, SBI, or ICICI export is in .xls or .xlsx instead of .csv?",
+    q: "What if my HDFC, SBI, ICICI, Axis, or Kotak export is in .xls or .xlsx instead of .csv?",
     a: "Open the spreadsheet locally in Excel, LibreOffice Calc, or Apple Numbers and save or export it as CSV (Comma delimited) before uploading it into the browser scanner.",
   },
   {
     q: "Why did my scanned bank passbook PDF fail to parse?",
-    a: "Scanned paper PDFs and mobile screenshots are image layers without selectable text. Download an original digital statement PDF or CSV directly from HDFC NetBanking, OnlineSBI / YONO, or ICICI NetBanking.",
+    a: "Scanned paper PDFs and mobile screenshots are image layers without selectable text. Download an original digital statement PDF or CSV directly from HDFC NetBanking, OnlineSBI / YONO, ICICI NetBanking, Axis Internet Banking, or Kotak NetBanking.",
   },
   {
-    q: "Can I use Subscription X-Ray to cancel an HDFC, SBI, or ICICI AutoPay mandate?",
+    q: "Can I use Subscription X-Ray to cancel an HDFC, SBI, ICICI, Axis, or Kotak AutoPay mandate?",
     a: "No. Subscription X-Ray identifies recurring payment patterns from your exported statement locally in browser memory. Revoke UPI AutoPay inside your UPI app, NACH mandates via bank NetBanking or branch UMRN request, and card mandates via your bank's SI Hub.",
   },
 ];
@@ -60,18 +60,124 @@ const FAQ_ITEMS: GuideFaqItem[] = [
 export default function HdfcSbiIciciAutomaticPaymentsPage() {
   return (
     <GuideLayout guide={guide} faqItems={FAQ_ITEMS}>
-      <h2>Why HDFC, SBI, and ICICI statements look different</h2>
+      <h2>Why HDFC, SBI, ICICI, Axis, and Kotak statements look different</h2>
       <p>
         Every major Indian bank formats downloaded statements differently. Column
-        names shift between <em>Narration</em>, <em>Description</em>, and{" "}
-        <em>Particulars</em>; some exports separate <em>Withdrawal Amt</em> from{" "}
-        <em>Deposit Amt</em>, while others use a single <em>Amount</em> column
-        paired with a <code>Dr</code> / <code>Cr</code> marker. Understanding
-        your bank&apos;s export format helps ensure you don&apos;t miss quiet
-        recurring debits.
+        names shift between <em>Narration</em>, <em>Description</em>,{" "}
+        <em>Particulars</em>, and <em>Transaction Remarks</em>; some exports
+        separate <em>Withdrawal Amt</em> from <em>Deposit Amt</em>, while others
+        use a single <em>Amount</em> column paired with a <code>Dr</code> /{" "}
+        <code>Cr</code> marker. Understanding your bank&apos;s export format
+        helps ensure you don&apos;t miss quiet recurring debits.
       </p>
 
       <BankStatementFormatsDiagram />
+
+      <h2>Bank-by-bank export formats and official mandate portals</h2>
+      <p>
+        Download multi-month statements directly from your bank&apos;s official
+        portal or mobile app, and use its official mandate management desk to
+        inspect or cancel live Standing Instructions and e-Mandates:
+      </p>
+      <div className="guide-table-wrap">
+        <table className="guide-table">
+          <thead>
+            <tr>
+              <th>Bank</th>
+              <th>Best export format</th>
+              <th>Official portal &amp; mandate reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HDFC Bank</td>
+              <td>Delimited CSV or digital NetBanking PDF (convert .xls to .csv)</td>
+              <td>
+                <a
+                  href="https://www.hdfcbank.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  HDFC Bank NetBanking
+                </a>{" "}
+                (SmartPay, Merchant Mandate Portal &amp; card SI Hub)
+              </td>
+            </tr>
+            <tr>
+              <td>SBI / SBI Card</td>
+              <td>OnlineSBI / YONO CSV or selectable digital e-statement PDF</td>
+              <td>
+                <a
+                  href="https://www.sbi.co.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  State Bank of India
+                </a>{" "}
+                &amp;{" "}
+                <a
+                  href="https://www.sbicard.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SBI Card
+                </a>{" "}
+                (SBI e-Mandates &amp; SBI Card Autopay / Easy Bill Pay)
+              </td>
+            </tr>
+            <tr>
+              <td>ICICI Bank</td>
+              <td>NetBanking / iMobile CSV or selectable digital PDF</td>
+              <td>
+                <a
+                  href="https://www.icicibank.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ICICI Bank
+                </a>{" "}
+                (Mandate HQ / SI Hub &amp; NetBanking e-Mandates)
+              </td>
+            </tr>
+            <tr>
+              <td>Axis Bank</td>
+              <td>Internet Banking / Axis Mobile CSV or digital statement PDF</td>
+              <td>
+                <a
+                  href="https://www.axisbank.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Axis Bank
+                </a>{" "}
+                &amp;{" "}
+                <a
+                  href="https://www.sihub.in/managesi/axisbank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Axis Bank SI Hub
+                </a>{" "}
+                (card e-mandates &amp; NetBanking NACH)
+              </td>
+            </tr>
+            <tr>
+              <td>Kotak Mahindra Bank</td>
+              <td>Kotak NetBanking CSV (or Excel saved as CSV) &amp; digital PDF</td>
+              <td>
+                <a
+                  href="https://www.kotak.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Kotak Mahindra Bank
+                </a>{" "}
+                (Kotak SI Hub for cards &amp; NetBanking e-Mandates)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Recommended download formats before scanning</h2>
       <div className="guide-table-wrap">
@@ -194,7 +300,7 @@ export default function HdfcSbiIciciAutomaticPaymentsPage() {
 
       <div className="guide-inline-cta">
         <div className="guide-inline-cta-copy">
-          <strong>Scan your HDFC, SBI, or ICICI CSV/PDF locally</strong>
+          <strong>Scan your HDFC, SBI, ICICI, Axis, or Kotak CSV/PDF locally</strong>
           <span>
             Supports password-protected bank PDFs and delimited CSVs up to 10 MB
             inside browser memory. {PACK_PRICE_LABEL} once unlocks {PACK_SIZE}{" "}

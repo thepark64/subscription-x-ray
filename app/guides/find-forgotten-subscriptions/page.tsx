@@ -83,8 +83,16 @@ export default function FindForgottenSubscriptionsPage() {
         <li>
           <strong>Check every UPI app you have used:</strong> Open AutoPay /
           Automatic Payments inside Google Pay, PhonePe, Paytm, BHIM, and your
-          bank&apos;s UPI app. A mandate created inside an older app stays
-          active until revoked, even if you stopped opening that app.
+          bank&apos;s UPI app (see{" "}
+          <a
+            href="https://www.npci.org.in/product/myupi.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NPCI MyUPI
+          </a>
+          ). A mandate created inside an older app stays active until revoked,
+          even if you stopped opening that app.
         </li>
         <li>
           <strong>Review Apple and Google Play billing menus:</strong> App
@@ -94,11 +102,27 @@ export default function FindForgottenSubscriptionsPage() {
           <Link href="/guides/cancel-google-play-subscription">
             Google Play Subscriptions
           </Link>{" "}
-          and{" "}
+          (official{" "}
+          <a
+            href="https://support.google.com/googleplay/answer/7018481"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Play Help
+          </a>
+          ) and{" "}
           <Link href="/guides/cancel-apple-subscription">
             Apple Account Subscriptions
           </Link>{" "}
-          on every active email ID.
+          (official{" "}
+          <a
+            href="https://support.apple.com/en-in/118428"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apple Support
+          </a>
+          ) on every active email ID.
         </li>
         <li>
           <strong>Inspect your card issuer&apos;s SI Hub &amp; bank NACH list:</strong>{" "}

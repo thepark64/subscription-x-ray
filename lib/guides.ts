@@ -117,10 +117,10 @@ export const GUIDES: GuideMeta[] = [
   {
     slug: "find-hidden-subscriptions",
     href: "/guides/find-hidden-subscriptions",
-    title: "How to Find Hidden Subscriptions in Your Bank Statement",
+    title: "How to Find Hidden Subscriptions & Auto-Debits",
     shortTitle: "Find Hidden Subscriptions",
     description:
-      "Spot forgotten monthly, quarterly, and annual subscriptions in Indian bank and card statements despite changing merchant reference numbers.",
+      "Learn why recurring charges hide behind UPI RRNs and aggregator descriptors, and match weekly to annual billing patterns in India.",
     summary:
       "Identify forgotten renewals, aggregator billing descriptors, and recurring UPI, NACH, or card charges across a multi-month statement.",
     category: "Statement Audit",
@@ -284,9 +284,9 @@ export const GUIDES: GuideMeta[] = [
       "emi",
       "sip",
     ],
-    readTime: "6 min read",
+    readTime: "7 min read",
     publishedAt: "2026-11-18",
-    updatedAt: "2026-11-21",
+    updatedAt: "2026-12-01",
     relatedSlugs: [
       "cancel-nach-mandate",
       "read-bank-statements",
@@ -509,12 +509,12 @@ export const GUIDES: GuideMeta[] = [
   {
     slug: "hdfc-sbi-icici-automatic-payments",
     href: "/guides/hdfc-sbi-icici-automatic-payments",
-    title: "Find AutoPay in HDFC, SBI & ICICI Bank Statements",
-    shortTitle: "HDFC, SBI & ICICI AutoPay",
+    title: "AutoPay in HDFC, SBI, ICICI, Axis & Kotak Statements",
+    shortTitle: "HDFC, SBI, ICICI, Axis & Kotak",
     description:
-      "Learn how HDFC, SBI, and ICICI label UPI AutoPay, NACH debits, and recurring card charges in CSV and PDF statements, plus how to export data.",
+      "Find UPI AutoPay, NACH, and card SI debits in HDFC, SBI, ICICI, Axis, and Kotak CSV or PDF statements, plus how to export data safely.",
     summary:
-      "Compare CSV and selectable PDF export formats across major Indian banks and recognize how narration strings wrap AutoPay and NACH metadata.",
+      "Compare CSV and selectable PDF export formats across HDFC, SBI, ICICI, Axis, and Kotak and recognize AutoPay, NACH, and SI Hub mandate entries.",
     category: "Bank Statements",
     helpCategories: [
       "Find Forgotten Subscriptions",
@@ -525,14 +525,17 @@ export const GUIDES: GuideMeta[] = [
       "hdfc",
       "sbi",
       "icici",
+      "axis",
+      "kotak",
       "netbanking",
       "yono",
       "imobile",
+      "si hub",
       "csv export",
     ],
-    readTime: "7 min read",
+    readTime: "8 min read",
     publishedAt: "2026-11-21",
-    updatedAt: "2026-11-23",
+    updatedAt: "2026-12-01",
     relatedSlugs: [
       "read-bank-statements",
       "find-upi-autopay-mandates",

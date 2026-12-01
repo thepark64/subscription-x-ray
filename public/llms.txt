@@ -3,13 +3,14 @@
 > See what's quietly leaving your account every month. Scan Indian bank and credit card statements privately inside your browser to discover recurring payments, UPI AutoPay mandates, NACH debits, and card Standing Instructions.
 
 - Canonical URL: https://subscription-x-ray.vercel.app
+- Source repository: https://github.com/thepark64/subscription-x-ray
 - Category: Personal finance utility (India)
 - Pricing: ₹69 one-time payment via Cashfree for 12 non-expiring scan credits
 - Free Tier: No free tier for real statement scans; interactive synthetic sample runs free on the homepage without signing in
 
 ## Core Capabilities (Verified Against Source Code)
 
-- **Browser-local file parsing**: Delimited CSV exports (comma, semicolon, tab, pipe; up to 10 MB and 100,000 rows) and digital or password-protected PDF statements (up to 10 MB, unlocked locally via PDF.js worker in browser memory). Raw statement files and PDF passwords are never uploaded to servers.
+- **Browser-local file parsing**: Delimited CSV exports (comma, semicolon, tab, pipe; up to 10 MB and 100,000 rows) and digital or password-protected PDF statements (up to 10 MB, unlocked locally via PDF.js worker in browser memory) from major Indian banks including HDFC, SBI, ICICI, Axis Bank, and Kotak. Raw statement files and PDF passwords are never uploaded to servers.
 - **Indian payment rail detection**: Labels `UPI AutoPay`, `NACH / eMandate`, `Card Standing Instruction`, and `UPI` recurring debits where supported by statement narration text.
 - **Billing cadence & confidence**: Detects weekly, monthly, quarterly, and annual billing cycles and assigns `High`, `Medium`, or `Possible` confidence levels alongside a short detection reason.
 - **Noise filtering**: Excludes reversals, refunds, failed payment attempts, credit inflows, and `₹1`–`₹5` mandate verification holds.
@@ -50,11 +51,11 @@
 - Identify Unknown Bank Debits & Recurring Charges: https://subscription-x-ray.vercel.app/guides/identify-unknown-bank-debits
 - Find Hidden Subscriptions in Bank Statements: https://subscription-x-ray.vercel.app/guides/find-hidden-subscriptions-bank-statement
 - Stop Forgotten Free Trial Renewals Before Billing: https://subscription-x-ray.vercel.app/guides/stop-forgotten-free-trials
-- How to Find Hidden Subscriptions in Your Bank Statement: https://subscription-x-ray.vercel.app/guides/find-hidden-subscriptions
+- How to Find Hidden Subscriptions & Auto-Debits: https://subscription-x-ray.vercel.app/guides/find-hidden-subscriptions
 - How to Identify NACH and eMandate Transactions: https://subscription-x-ray.vercel.app/guides/identify-nach-emandate
 - How to Identify Recurring Card Payments: https://subscription-x-ray.vercel.app/guides/recurring-card-payments
 - How to Read Bank Statement Narrations in India: https://subscription-x-ray.vercel.app/guides/read-bank-statements
-- How to Find Recurring Payments on Your Debit Card in India: https://subscription-x-ray.vercel.app/guides/debit-card-recurring-payments
-- Find AutoPay in HDFC, SBI & ICICI Bank Statements: https://subscription-x-ray.vercel.app/guides/hdfc-sbi-icici-automatic-payments
+- Find Recurring Payments on Your Debit Card in India: https://subscription-x-ray.vercel.app/guides/debit-card-recurring-payments
+- AutoPay in HDFC, SBI, ICICI, Axis & Kotak Statements: https://subscription-x-ray.vercel.app/guides/hdfc-sbi-icici-automatic-payments
 - Calculate Monthly Subscription Expenses Accurately: https://subscription-x-ray.vercel.app/guides/calculate-monthly-subscription-spending
 - Protect Financial Data When Scanning Bank Statements: https://subscription-x-ray.vercel.app/guides/bank-statement-privacy-security

@@ -159,7 +159,15 @@ export default function RecurringCardPaymentsPage() {
           <strong>For unrecognized or international auto-debits:</strong>{" "}
           Check with family members first, then contact your card issuer
           immediately to investigate, disable international recurring billing if
-          unwanted, or file a formal billing dispute under card-issuer rules.
+          unwanted, or file a formal billing dispute under{" "}
+          <a
+            href="https://cms.rbi.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            RBI Complaint Management System (CMS)
+          </a>{" "}
+          escalation rules if unresolved by your bank.
         </li>
       </ul>
 

@@ -52,6 +52,15 @@ describe("SEO metadata routes", () => {
     expect(rules[0].userAgent).toBe("*");
     expect(rules[0].allow).toBe("/");
     expect(rules[0].disallow).toEqual(["/api/"]);
+    expect(rules[1]?.userAgent).toEqual([
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "Claude-SearchBot",
+      "PerplexityBot",
+      "Google-Extended",
+    ]);
+    expect(rules[1]?.allow).toBe("/");
+    expect(rules[1]?.disallow).toEqual(["/api/"]);
     expect(
       rules.some(
         (r) =>
@@ -85,6 +94,9 @@ describe("SEO metadata routes", () => {
     expect(layout).toContain('"/favicon.ico"');
     expect(layout).toContain('"/apple-icon.png"');
     expect(layout).toContain('"/icon.svg"');
+    expect(layout).toContain('id="gtm-datalayer-init"');
+    expect(layout).toContain("window.dataLayer = window.dataLayer || []");
+    expect(layout).toContain("GTM-K3DK3S7M");
 
     const homePage = readFileSync(path.join(process.cwd(), "app/page.tsx"), "utf8");
     expect(homePage).toContain("₹3,896");
@@ -92,6 +104,7 @@ describe("SEO metadata routes", () => {
     expect(homePage).toContain("10 MB");
     expect(homePage).toContain("Still Paying for Something You Forgot?");
     expect(homePage).toContain("Find My Forgotten Subscriptions");
+    expect(homePage).toContain("https://github.com/thepark64/subscription-x-ray");
     expect(homePage).not.toMatch(/aggregateRating|reviewCount/);
 
     const faqPage = readFileSync(path.join(process.cwd(), "app/faq/page.tsx"), "utf8");
@@ -368,6 +381,22 @@ describe("SEO metadata routes", () => {
 
     expect(guideLayout).toContain('"@type": "FAQPage"');
 
+    const bankGuide = readFileSync(
+      path.join(process.cwd(), "app/guides/hdfc-sbi-icici-automatic-payments/page.tsx"),
+      "utf8"
+    );
+    expect(bankGuide).toContain("Axis Bank");
+    expect(bankGuide).toContain("Kotak Mahindra Bank");
+    expect(bankGuide).toContain("https://www.hdfcbank.com");
+    expect(bankGuide).toContain("https://www.sihub.in/managesi/axisbank");
+
+    const nachGuide = readFileSync(
+      path.join(process.cwd(), "app/guides/identify-nach-emandate/page.tsx"),
+      "utf8"
+    );
+    expect(nachGuide).toContain("How to check your NACH mandate status online");
+    expect(nachGuide).toContain("How do I check my NACH mandate status online?");
+
     for (const guide of GUIDES) {
       const content = readFileSync(
         path.join(process.cwd(), "app/guides", guide.slug, "page.tsx"),
@@ -375,6 +404,8 @@ describe("SEO metadata routes", () => {
       );
       expect(content).toContain("const FAQ_ITEMS");
       expect(content).toContain("faqItems={FAQ_ITEMS}");
+      expect(content).toMatch(/href="https:\/\/[^"]+"/);
+      expect(content).toContain('rel="noopener noreferrer"');
     }
   }, 15000);
 });

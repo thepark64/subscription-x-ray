@@ -148,6 +148,22 @@ export default function CalculateMonthlySubscriptionSpendingPage() {
           <Link href="/guides/find-hidden-subscriptions">
             hidden subscription audit steps
           </Link>
+          , or review official{" "}
+          <a
+            href="https://www.npci.org.in/product/myupi.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NPCI MyUPI mandate documentation
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://cms.rbi.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            RBI CMS dispute guidance
+          </a>
           .
         </li>
       </ol>

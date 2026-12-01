@@ -104,6 +104,7 @@ const STRUCTURED_DATA = {
       url: CANONICAL_SITE_URL,
       logo: `${CANONICAL_SITE_URL}/icon-96x96.png`,
       email: SUPPORT_EMAIL,
+      sameAs: ["https://github.com/thepark64/subscription-x-ray"],
     },
     {
       "@type": "WebSite",

@@ -229,7 +229,7 @@ export default function FindHiddenSubscriptionsPage() {
           statements for both your primary savings account and every active
           credit card (see{" "}
           <Link href="/guides/hdfc-sbi-icici-automatic-payments">
-            HDFC, SBI &amp; ICICI statement export tips
+            HDFC, SBI, ICICI, Axis &amp; Kotak statement export tips
           </Link>
           ). Avoid scanned photo PDFs—use selectable digital PDFs or CSV
           downloads from NetBanking.

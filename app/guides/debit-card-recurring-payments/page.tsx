@@ -142,8 +142,25 @@ export default function DebitCardRecurringPaymentsPage() {
         </Link>{" "}
         and{" "}
         <Link href="/guides/hdfc-sbi-icici-automatic-payments">
-          how HDFC, SBI, and ICICI label automatic debits
+          how HDFC, SBI, ICICI, Axis, and Kotak label automatic debits
         </Link>
+        . For official UPI mandate guidelines or unresolved unauthorized debit
+        complaints in India, consult{" "}
+        <a
+          href="https://www.npci.org.in/product/myupi.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NPCI MyUPI
+        </a>{" "}
+        and the{" "}
+        <a
+          href="https://cms.rbi.org.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          RBI Complaint Management System (CMS)
+        </a>
         .
       </p>
 

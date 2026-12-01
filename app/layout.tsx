@@ -62,7 +62,11 @@ export default function RootLayout({
         </a>
         <div className="app-shell">{children}</div>
         <Analytics />
+        <Script id="gtm-datalayer-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+        </Script>
         <Script
+          id="gtm-loader"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-K3DK3S7M"
           strategy="afterInteractive"
         />

@@ -68,7 +68,7 @@ export default function FindHiddenSubscriptionsBankStatementPage() {
           CSV export (or selectable digital PDF) for your primary savings
           account and each active credit card. See bank export notes in our{" "}
           <Link href="/guides/hdfc-sbi-icici-automatic-payments">
-            HDFC, SBI &amp; ICICI statement guide
+            HDFC, SBI, ICICI, Axis &amp; Kotak statement guide
           </Link>
           .
         </li>
@@ -90,9 +90,25 @@ export default function FindHiddenSubscriptionsBankStatementPage() {
           aggregator names (<code>APPLE.COM/BILL</code>,{" "}
           <code>GOOGLE PLAY</code>, Razorpay, PayU, Stripe) and cross-check
           against{" "}
-          <Link href="/guides/cancel-apple-subscription">Apple</Link> or{" "}
+          <Link href="/guides/cancel-apple-subscription">Apple</Link> (
+          <a
+            href="https://support.apple.com/en-in/118428"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apple Support
+          </a>
+          ) or{" "}
           <Link href="/guides/cancel-google-play-subscription">Google Play</Link>{" "}
-          receipts.
+          (
+          <a
+            href="https://support.google.com/googleplay/answer/7018481"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Play Help
+          </a>
+          ) receipts.
         </li>
         <li>
           <strong>Follow the rail-specific cancellation checklist:</strong>{" "}
@@ -100,7 +116,23 @@ export default function FindHiddenSubscriptionsBankStatementPage() {
           <Link href="/guides/cancel-upi-autopay">UPI AutoPay</Link>,{" "}
           <Link href="/guides/cancel-nach-mandate">NACH</Link>, or{" "}
           <Link href="/guides/cancel-credit-card-subscriptions">card SI</Link>{" "}
-          mandate is revoked.
+          mandate is revoked. For disputed debits, consult{" "}
+          <a
+            href="https://upihelp.npci.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NPCI UPI Help
+          </a>{" "}
+          or the{" "}
+          <a
+            href="https://cms.rbi.org.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            RBI CMS portal
+          </a>
+          .
         </li>
       </ol>
 
