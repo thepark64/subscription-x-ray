@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
+import { SUPPORT_EMAIL } from "@/lib/config";
 import { GUIDES } from "@/lib/guides";
 
 export default function SiteFooter() {
@@ -15,6 +16,10 @@ export default function SiteFooter() {
             See what&apos;s quietly leaving your account every month. Browser
             local CSV and PDF statement scanner for UPI AutoPay, NACH, and
             recurring card charges. ₹69 once grants 12 never expiring scans.
+          </p>
+          <p className="footer-operator caption-2">
+            Independent browser-local utility. Support:{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </p>
         </div>
 

@@ -43,7 +43,13 @@ export function trackCtaClick(
 }
 
 export function trackDemoInteraction(
-  action: "preset_select" | "cancel_guide_open" | "demo_cta_click",
+  action:
+    | "preset_select"
+    | "cancel_guide_open"
+    | "demo_cta_click"
+    | "custom_scan_run"
+    | "load_example"
+    | "clear_demo",
   detail: string
 ) {
   emitAnalyticsEvent("demo_interaction", {

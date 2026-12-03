@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, MagnifyingGlass, X } from "@phosphor-icons/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  MagnifyingGlass,
+  X,
+} from "@phosphor-icons/react";
 import {
   HELP_CENTER_CATEGORIES,
   type GuideMeta,
   type HelpCenterCategory,
 } from "@/lib/guides";
+import {
+  compactSearchText,
+  normalizeSearchText,
+  searchKnownServices,
+  type KnownService,
+} from "@/lib/services";
 
 type RouteCard = {
   rail: string;
@@ -55,6 +66,32 @@ const QUICK_ROUTES: RouteCard[] = [
   },
 ];
 
+const POPULAR_SEARCH_SUGGESTIONS = [
+  "Netflix",
+  "Spotify",
+  "Cult.fit",
+  "YouTube Premium",
+  "Amazon Prime",
+  "Disney+ Hotstar",
+  "Google One",
+  "Apple",
+  "UPI AutoPay",
+  "NACH",
+  "Credit card",
+];
+
+const CHANNEL_GUIDES: Record<
+  NonNullable<KnownService["billingChannels"]>[number],
+  { label: string; href: string }
+> = {
+  merchant: { label: "Merchant billing", href: "/guides/find-forgotten-subscriptions" },
+  upi_autopay: { label: "UPI AutoPay", href: "/guides/cancel-upi-autopay" },
+  card_si: { label: "Card SI Hub", href: "/guides/cancel-credit-card-subscriptions" },
+  nach: { label: "NACH / e-Mandate", href: "/guides/cancel-nach-mandate" },
+  google_play: { label: "Google Play", href: "/guides/cancel-google-play-subscription" },
+  apple: { label: "Apple Store", href: "/guides/cancel-apple-subscription" },
+};
+
 export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<
@@ -72,15 +109,18 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
     return counts;
   }, [guides]);
 
+  const matchingServices = useMemo(() => searchKnownServices(query), [query]);
+
   const filteredGuides = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const qNorm = normalizeSearchText(query);
+    const qCompact = compactSearchText(query);
     return guides.filter((guide) => {
       const matchesCat =
         selectedCategory === "All" ||
         guide.helpCategories.includes(selectedCategory);
       if (!matchesCat) return false;
-      if (!q) return true;
-      const haystack = [
+      if (!qNorm) return true;
+      const haystackRaw = [
         guide.title,
         guide.shortTitle,
         guide.description,
@@ -88,14 +128,19 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
         guide.category,
         ...guide.helpCategories,
         ...guide.searchKeywords,
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+      ].join(" ");
+      const haystackNorm = normalizeSearchText(haystackRaw);
+      const haystackCompact = compactSearchText(haystackRaw);
+      return (
+        haystackNorm.includes(qNorm) ||
+        (qCompact.length >= 2 && haystackCompact.includes(qCompact))
+      );
     });
   }, [guides, query, selectedCategory]);
 
   const hasFilters = query.trim().length > 0 || selectedCategory !== "All";
+  const hasAnyMatches =
+    filteredGuides.length > 0 || matchingServices.length > 0;
 
   function resetAll() {
     setQuery("");
@@ -104,7 +149,7 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
 
   return (
     <div className="help-center-flow">
-      <section className="help-search-panel surface-card" aria-label="Search help guides">
+      <section className="help-search-panel surface-card" aria-label="Search help guides and merchants">
         <div className="results-search">
           <MagnifyingGlass
             size={18}
@@ -115,8 +160,8 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by topic: UPI AutoPay, NACH, credit card, Google Play, Apple, free trial, unknown debit…"
-            aria-label="Search forgotten subscription and cancellation guides"
+            placeholder="Search a service or topic: Netflix, Spotify, Cult.fit, YouTube Premium, UPI AutoPay, NACH…"
+            aria-label="Search merchant cancellation instructions or subscription guides"
           />
           {query && (
             <button
@@ -128,6 +173,23 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
               <X size={15} aria-hidden="true" />
             </button>
           )}
+        </div>
+
+        <div className="help-quick-merchants" aria-label="Popular merchant and topic searches">
+          <span className="caption-4 help-quick-label">Try:</span>
+          {POPULAR_SEARCH_SUGGESTIONS.slice(0, 8).map((term) => (
+            <button
+              key={term}
+              type="button"
+              className={`help-suggest-btn${normalizeSearchText(query) === normalizeSearchText(term) ? " is-active" : ""}`}
+              onClick={() => {
+                setSelectedCategory("All");
+                setQuery(term);
+              }}
+            >
+              {term}
+            </button>
+          ))}
         </div>
 
         <div
@@ -165,7 +227,9 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
 
         <div className="help-filter-status" role="status" aria-live="polite">
           <span className="caption-2">
-            Showing {filteredGuides.length} of {guides.length} guides
+            {matchingServices.length > 0
+              ? `Found ${matchingServices.length} merchant ${matchingServices.length === 1 ? "match" : "matches"} and ${filteredGuides.length} ${filteredGuides.length === 1 ? "guide" : "guides"}`
+              : `Showing ${filteredGuides.length} of ${guides.length} guides`}
             {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}
             {query.trim() ? ` matching "${query.trim()}"` : ""}
           </span>
@@ -180,6 +244,81 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
           )}
         </div>
       </section>
+
+      {matchingServices.length > 0 && (
+        <section
+          className="help-merchants-section"
+          aria-label="Matching merchant cancellation instructions"
+        >
+          <div className="help-routes-head">
+            <p className="eyebrow caption-3">Merchant cancellation directory</p>
+            <h2 className="heading-4">
+              How to cancel {matchingServices.length === 1 ? matchingServices[0].name : "matching services"}
+            </h2>
+            <p className="body-6">
+              Subscription X-Ray cannot cancel accounts on your behalf. Cancel
+              directly with the service below, then revoke any underlying UPI
+              AutoPay, Card Standing Instruction, Apple, or Google Play billing
+              if you subscribed through one of those rails.
+            </p>
+          </div>
+
+          <div className="help-merchant-grid">
+            {matchingServices.map((service) => {
+              const channels = service.billingChannels ?? ["merchant", "upi_autopay", "card_si"];
+              return (
+                <article
+                  className="surface-card help-merchant-card"
+                  key={service.name}
+                >
+                  <div className="guide-card-meta caption-4">
+                    <span>{service.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Official merchant instructions</span>
+                  </div>
+                  <h3 className="title-2">{service.name}</h3>
+                  {service.cancelTip && (
+                    <p className="body-6">
+                      <strong>In {service.name}:</strong> {service.cancelTip}
+                    </p>
+                  )}
+                  <p className="body-6 help-merchant-rail-note">
+                    If billed through another channel instead of directly, also
+                    check the relevant stop guide:
+                  </p>
+                  <div className="help-merchant-channels">
+                    {channels
+                      .filter((ch) => ch !== "merchant")
+                      .map((ch) => {
+                        const info = CHANNEL_GUIDES[ch];
+                        return (
+                          <Link
+                            key={ch}
+                            href={info.href}
+                            className="help-channel-link caption-2"
+                          >
+                            {info.label}
+                          </Link>
+                        );
+                      })}
+                  </div>
+                  <div className="help-merchant-actions">
+                    <a
+                      href={service.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary button-sm"
+                    >
+                      <span>{service.label}</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section aria-label="Filtered cancellation and discovery guides">
         {filteredGuides.length > 0 ? (
@@ -202,18 +341,34 @@ export default function HelpCenterClient({ guides }: { guides: GuideMeta[] }) {
               </article>
             ))}
           </div>
-        ) : (
+        ) : !hasAnyMatches ? (
           <div className="surface-card empty-state results-no-match">
             <p>
-              No guides matched
+              No merchants or guides matched
               {query.trim() ? ` "${query.trim()}"` : " your selected category"}.
-              Clear filters or browse all {guides.length} guides.
+              Try a popular brand or payment rail below, or reset filters to
+              browse all {guides.length} guides.
             </p>
+            <div className="help-no-match-suggestions">
+              {POPULAR_SEARCH_SUGGESTIONS.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  className="help-suggest-btn"
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setQuery(term);
+                  }}
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
             <button type="button" className="btn btn-ghost" onClick={resetAll}>
-              Show all guides
+              Show all {guides.length} guides
             </button>
           </div>
-        )}
+        ) : null}
       </section>
 
       <section className="help-routes-section" aria-labelledby="help-routes-heading">

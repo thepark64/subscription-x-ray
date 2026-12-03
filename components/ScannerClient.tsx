@@ -51,16 +51,31 @@ export default function ScannerClient() {
   const [savingName, setSavingName] = useState(false);
   const [userId, setUserId] = useState("");
   const [credits, setCredits] = useState(0);
+  const [hasPriorActivity, setHasPriorActivity] = useState(false);
   const [paymentNotice, setPaymentNotice] = useState("");
   const [paymentError, setPaymentError] = useState("");
 
   const refreshProfile = useCallback(
     async (id: string, fallbackName = ""): Promise<number> => {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("scan_credits, full_name")
-        .eq("id", id)
-        .maybeSingle();
+      const [profileRes, paymentRes, scanRes] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("scan_credits, full_name")
+          .eq("id", id)
+          .maybeSingle(),
+        supabase
+          .from("payments")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", id),
+        supabase
+          .from("scans")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", id),
+      ]);
+
+      const { data, error } = profileRes;
+      const hadActivity =
+        (paymentRes.count ?? 0) > 0 || (scanRes.count ?? 0) > 0;
 
       if (error && isMissingColumnError(error, "full_name")) {
         const legacy = await supabase
@@ -71,6 +86,7 @@ export default function ScannerClient() {
         if (legacy.error) throw legacy.error;
         const remaining = legacy.data?.scan_credits ?? 0;
         setCredits(remaining);
+        setHasPriorActivity((prev) => prev || hadActivity || remaining > 0);
         setFullName(fallbackName);
         return remaining;
       }
@@ -78,6 +94,7 @@ export default function ScannerClient() {
       if (error) throw error;
       const remaining = data?.scan_credits ?? 0;
       setCredits(remaining);
+      setHasPriorActivity((prev) => prev || hadActivity || remaining > 0);
       setFullName(
         typeof data?.full_name === "string" && data.full_name.trim()
           ? data.full_name.trim()
@@ -423,6 +440,7 @@ export default function ScannerClient() {
         <Scanner
           userId={userId}
           credits={credits}
+          hasPriorActivity={hasPriorActivity}
           locked={locked}
           onCreditsUpdated={setCredits}
           paywall={

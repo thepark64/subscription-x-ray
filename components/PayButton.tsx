@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { WarningCircle } from "@phosphor-icons/react";
 import { supabase } from "@/lib/supabaseClient";
 import { trackBeginCheckout, trackPurchaseSuccess } from "@/lib/analytics";
 import { PACK_PRICE_LABEL, PACK_SIZE, SUPPORT_EMAIL } from "@/lib/config";
+import { normalizeCustomerPhone } from "@/lib/phone";
 
 type CashfreeCheckoutResult = {
   error?: { message?: string };
@@ -48,6 +49,7 @@ export default function PayButton({
   const [error, setError] = useState("");
   const [phone, setPhone] = useState("");
   const [hasSavedPhone, setHasSavedPhone] = useState(true);
+  const phoneInputId = useId();
 
   useEffect(() => {
     let active = true;
@@ -62,12 +64,7 @@ export default function PayButton({
           : typeof session.user.user_metadata?.phone === "string"
             ? session.user.user_metadata.phone
             : "";
-      const digits = saved.replace(/\D/g, "");
-      if (digits.length >= 10) {
-        setHasSavedPhone(true);
-      } else {
-        setHasSavedPhone(false);
-      }
+      setHasSavedPhone(Boolean(normalizeCustomerPhone(saved)));
     })();
     return () => {
       active = false;
@@ -168,6 +165,22 @@ export default function PayButton({
       } = await supabase.auth.getSession();
       if (!session) throw new Error("Please sign in first.");
 
+      const saved =
+        typeof session.user.phone === "string" && session.user.phone.trim()
+          ? session.user.phone
+          : typeof session.user.user_metadata?.phone === "string"
+            ? session.user.user_metadata.phone
+            : "";
+      const validSavedPhone = normalizeCustomerPhone(saved);
+      const validTypedPhone = normalizeCustomerPhone(phone);
+
+      if (!validSavedPhone && !validTypedPhone) {
+        setHasSavedPhone(false);
+        throw new Error(
+          "Enter a valid 10-digit mobile number for Cashfree checkout."
+        );
+      }
+
       const ok = await loadCashfreeScript();
       if (!ok || !window.Cashfree) {
         throw new Error(
@@ -175,15 +188,10 @@ export default function PayButton({
         );
       }
 
-      const cleanDigits = phone.replace(/\D/g, "");
-      if (cleanDigits.length > 0 && cleanDigits.length < 10) {
-        throw new Error("Enter a valid 10-digit mobile number, or leave it blank.");
-      }
-      const normalizedPhone =
-        cleanDigits.length >= 10 ? cleanDigits.slice(-10) : undefined;
-      if (normalizedPhone) {
+      const normalizedPhone = validTypedPhone ?? validSavedPhone ?? undefined;
+      if (validTypedPhone) {
         await supabase.auth
-          .updateUser({ data: { phone: normalizedPhone } })
+          .updateUser({ data: { phone: validTypedPhone } })
           .catch(() => null);
         setHasSavedPhone(true);
       }
@@ -201,6 +209,7 @@ export default function PayButton({
       const raw = await res.text();
       let order: {
         error?: string;
+        code?: string;
         orderId?: string;
         paymentSessionId?: string;
         mode?: string;
@@ -213,6 +222,9 @@ export default function PayButton({
         );
       }
       if (!res.ok || !order.paymentSessionId || !order.orderId) {
+        if (order.code === "PHONE_REQUIRED") {
+          setHasSavedPhone(false);
+        }
         throw new Error(order.error ?? "Could not start the payment.");
       }
 
@@ -251,17 +263,24 @@ export default function PayButton({
   return (
     <div className="pay-cta-stack">
       {!hasSavedPhone && (
-        <input
-          type="tel"
-          inputMode="numeric"
-          className="pay-phone-input"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="10-digit mobile (optional for Cashfree)"
-          aria-label="10-digit mobile number for Cashfree checkout"
-          maxLength={15}
-          disabled={busy || waiting}
-        />
+        <div className="pay-phone-field">
+          <label htmlFor={phoneInputId} className="pay-phone-label">
+            Mobile number for Cashfree receipt &amp; UPI
+          </label>
+          <input
+            id={phoneInputId}
+            type="tel"
+            inputMode="numeric"
+            className="pay-phone-input"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="10-digit mobile number"
+            aria-label="10-digit mobile number for Cashfree checkout"
+            maxLength={15}
+            required
+            disabled={busy || waiting}
+          />
+        </div>
       )}
       <button
         className="btn btn-primary"
@@ -274,6 +293,11 @@ export default function PayButton({
             ? "Opening Cashfree…"
             : `Pay ${PACK_PRICE_LABEL} for ${PACK_SIZE} scans`}
       </button>
+      <p className="pay-merchant-note">
+        Processed securely via Cashfree Payments. One-time {PACK_PRICE_LABEL}{" "}
+        payment for {PACK_SIZE} non-expiring Subscription X-Ray scan credits —
+        no recurring charges.
+      </p>
       {error && (
         <div className="error-box" role="alert">
           <WarningCircle

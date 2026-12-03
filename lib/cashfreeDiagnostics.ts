@@ -301,6 +301,7 @@ export async function runCashfreeDiagnostics(options?: {
     orderId: sampleOrderId,
     userId: "00000000-0000-4000-8000-000000000001",
     email: "diagnostic@example.com",
+    customerPhone: "9876543210",
     origin: resolvedOrigin,
   });
   const payloadMode: CashfreeMode = cf?.mode ?? "sandbox";

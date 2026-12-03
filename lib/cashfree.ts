@@ -93,34 +93,26 @@ export function getMissingPaymentEnvVars(): string[] {
   return missing;
 }
 
-const DEFAULT_CUSTOMER_PHONE = "9999999999";
+import { normalizeCustomerPhone } from "@/lib/phone";
 
-export function normalizeCustomerPhone(phone?: string): string {
-  const digits = (phone ?? "").replace(/\D/g, "");
-  if (digits.length >= 10) {
-    return digits.slice(-10);
-  }
-  const envFallback = cleanEnvValue(process.env.CASHFREE_FALLBACK_PHONE).replace(
-    /\D/g,
-    ""
-  );
-  if (envFallback.length >= 10) {
-    return envFallback.slice(-10);
-  }
-  return DEFAULT_CUSTOMER_PHONE;
-}
+export { normalizeCustomerPhone };
 
 export function buildCashfreeOrderPayload(params: {
   orderId: string;
   userId: string;
   email?: string;
   customerName?: string;
-  customerPhone?: string;
+  customerPhone: string;
   origin: string;
 }): CashfreeOrderPayload {
   const cleanOrigin = params.origin.replace(/\/+$/, "");
   const cleanName = params.customerName?.trim();
   const customerPhone = normalizeCustomerPhone(params.customerPhone);
+  if (!customerPhone) {
+    throw new Error(
+      "A valid 10-digit customer mobile number is required for Cashfree checkout."
+    );
+  }
   return {
     order_id: params.orderId,
     order_amount: PACK_PRICE_RUPEES,

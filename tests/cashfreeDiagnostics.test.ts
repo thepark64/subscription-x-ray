@@ -16,6 +16,7 @@ describe("validateCashfreeOrderPayload", () => {
       orderId: "xray_123456_abcd",
       userId: "550e8400-e29b-41d4-a716-446655440000",
       email: "user@example.com",
+      customerPhone: "9876543210",
       origin: "https://subscription-x-ray.vercel.app",
     });
 
@@ -29,6 +30,7 @@ describe("validateCashfreeOrderPayload", () => {
     const payload = buildCashfreeOrderPayload({
       orderId: "bad order id!",
       userId: "user_1",
+      customerPhone: "9876543210",
       origin: "http://example.com",
     });
     payload.customer_details.customer_phone = "12345";
@@ -124,9 +126,12 @@ describe("runCashfreeDiagnostics", () => {
     expect(getCashfreeConfig()?.mode).toBe("sandbox");
   });
 
-  it("uses user phone when present and falls back to a 10-digit placeholder when missing", () => {
+  it("normalizes valid user phones and rejects missing or placeholder 9999999999 numbers", () => {
     expect(normalizeCustomerPhone("+91 98765-43210")).toBe("9876543210");
-    expect(normalizeCustomerPhone(undefined)).toBe("9999999999");
+    expect(normalizeCustomerPhone("09876543210")).toBe("9876543210");
+    expect(normalizeCustomerPhone(undefined)).toBeNull();
+    expect(normalizeCustomerPhone("9999999999")).toBeNull();
+    expect(normalizeCustomerPhone("0000000000")).toBeNull();
 
     const withPhone = buildCashfreeOrderPayload({
       orderId: "xray_123456_abcd",
@@ -136,11 +141,22 @@ describe("runCashfreeDiagnostics", () => {
     });
     expect(withPhone.customer_details.customer_phone).toBe("9876543210");
 
-    const withoutPhone = buildCashfreeOrderPayload({
-      orderId: "xray_123456_abcd",
-      userId: "550e8400-e29b-41d4-a716-446655440000",
-      origin: "https://subscription-x-ray.vercel.app",
-    });
-    expect(withoutPhone.customer_details.customer_phone).toBe("9999999999");
+    expect(() =>
+      buildCashfreeOrderPayload({
+        orderId: "xray_123456_abcd",
+        userId: "550e8400-e29b-41d4-a716-446655440000",
+        customerPhone: "",
+        origin: "https://subscription-x-ray.vercel.app",
+      })
+    ).toThrow(/10-digit customer mobile number/i);
+
+    expect(() =>
+      buildCashfreeOrderPayload({
+        orderId: "xray_123456_abcd",
+        userId: "550e8400-e29b-41d4-a716-446655440000",
+        customerPhone: "9999999999",
+        origin: "https://subscription-x-ray.vercel.app",
+      })
+    ).toThrow(/10-digit customer mobile number/i);
   });
 });

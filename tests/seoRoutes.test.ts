@@ -408,4 +408,31 @@ describe("SEO metadata routes", () => {
       expect(content).toContain('rel="noopener noreferrer"');
     }
   }, 15000);
+
+  it("maintains independent Subscription X-Ray branding without CleanData references", () => {
+    const { readdirSync, statSync } = require("node:fs") as typeof import("node:fs");
+    const roots = ["app", "components", "lib", "public"];
+    const offending: string[] = [];
+
+    function scan(dir: string) {
+      for (const entry of readdirSync(dir)) {
+        const full = path.join(dir, entry);
+        const stat = statSync(full);
+        if (stat.isDirectory()) {
+          scan(full);
+        } else if (/\.(ts|tsx|js|jsx|mjs|md|txt|json|css|html|xml)$/i.test(entry)) {
+          const text = readFileSync(full, "utf8");
+          if (/clean\s*[-_]?\s*data|cleandata/i.test(text)) {
+            offending.push(path.relative(process.cwd(), full));
+          }
+        }
+      }
+    }
+
+    for (const root of roots) {
+      scan(path.join(process.cwd(), root));
+    }
+
+    expect(offending).toEqual([]);
+  });
 });

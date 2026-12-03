@@ -6,6 +6,7 @@ import {
   cashfreeHeaders,
   getCashfreeConfig,
   getMissingPaymentEnvVars,
+  normalizeCustomerPhone,
 } from "@/lib/cashfree";
 
 export const runtime = "nodejs";
@@ -64,9 +65,9 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => ({}))) as { phone?: unknown };
   const requestedPhone =
-    typeof body?.phone === "string" && body.phone.replace(/\D/g, "").length >= 10
-      ? body.phone
-      : undefined;
+    typeof body?.phone === "string"
+      ? normalizeCustomerPhone(body.phone)
+      : null;
 
   const orderId = `xray_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
   const origin =
@@ -78,13 +79,24 @@ export async function POST(req: NextRequest) {
     typeof user.user_metadata?.full_name === "string"
       ? user.user_metadata.full_name
       : undefined;
-  const customerPhone =
-    requestedPhone ||
-    (typeof user.phone === "string" && user.phone.trim()
-      ? user.phone
+  const savedPhone =
+    typeof user.phone === "string" && user.phone.trim()
+      ? normalizeCustomerPhone(user.phone)
       : typeof user.user_metadata?.phone === "string"
-        ? user.user_metadata.phone
-        : undefined);
+        ? normalizeCustomerPhone(user.user_metadata.phone)
+        : null;
+  const customerPhone = requestedPhone || savedPhone;
+
+  if (!customerPhone) {
+    return NextResponse.json(
+      {
+        error:
+          "Please enter a valid 10-digit mobile number for Cashfree checkout.",
+        code: "PHONE_REQUIRED",
+      },
+      { status: 400 }
+    );
+  }
 
   const payload = buildCashfreeOrderPayload({
     orderId,

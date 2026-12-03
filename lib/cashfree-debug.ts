@@ -235,6 +235,7 @@ export function debugCompareCashfreeOrderImplementation(options?: {
     orderId: "xray_1700000000_abcd1234",
     userId: "550e8400-e29b-41d4-a716-446655440000",
     email: "customer@example.com",
+    customerPhone: "9876543210",
     origin,
   });
 

@@ -1112,6 +1112,19 @@ h2 {
   color: var(--muted);
 }
 
+.footer-operator {
+  margin: 12px 0 0;
+  max-width: 36ch;
+  color: var(--muted);
+  line-height: 18px;
+}
+
+.footer-operator a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer-col h3 {
   color: var(--ink);
   margin: 0 0 12px;
@@ -1241,6 +1254,94 @@ h2 {
 }
 
 .demo-footer p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.demo-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-input-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.demo-textarea {
+  width: 100%;
+  min-height: 156px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  line-height: 20px;
+  resize: vertical;
+  transition: border-color 250ms var(--ease-base),
+    background-color 250ms var(--ease-base);
+}
+
+.demo-textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--surface-elevated);
+}
+
+.demo-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-nonmatch-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-nonmatch-title {
+  margin: 0;
+  color: var(--ink);
+}
+
+.demo-nonmatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-nonmatch-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.demo-nonmatch-reason {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.demo-limitation {
   margin: 0;
   color: var(--muted);
 }
@@ -1583,8 +1684,21 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
-  max-width: 280px;
+  gap: 10px;
+  max-width: 310px;
+}
+
+.pay-phone-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pay-phone-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .pay-phone-input {
@@ -1610,6 +1724,13 @@ h2 {
   outline: none;
   border-color: var(--ink);
   background: var(--surface-elevated);
+}
+
+.pay-merchant-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
 }
 
 .dropzone-controls {
@@ -3810,6 +3931,106 @@ h2 {
   flex: 1 1 auto;
 }
 
+.help-quick-merchants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.help-quick-label {
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.help-suggest-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease-base),
+    background-color 200ms var(--ease-base);
+}
+
+.help-suggest-btn:hover,
+.help-suggest-btn.is-active {
+  border-color: var(--ink);
+  background: var(--surface-elevated);
+}
+
+.help-merchants-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.help-merchant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.help-merchant-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.help-merchant-card h3 {
+  margin: 0;
+}
+
+.help-merchant-card p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.help-merchant-rail-note {
+  color: var(--muted) !important;
+  font-size: 13px;
+}
+
+.help-merchant-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.help-channel-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 200ms var(--ease-base);
+}
+
+.help-channel-link:hover {
+  border-color: var(--ink);
+}
+
+.help-merchant-actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.help-no-match-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
 .guide-disclaimer-box {
   margin-top: 24px;
   padding: 16px 20px;
@@ -4107,7 +4328,8 @@ h2 {
   .guides-grid,
   .contact-grid,
   .footer-grid,
-  .help-quick-grid {
+  .help-quick-grid,
+  .help-merchant-grid {
     grid-template-columns: 1fr;
   }
 

@@ -3,7 +3,12 @@ import Link from "next/link";
 import { ArrowRight, CaretRight } from "@phosphor-icons/react/ssr";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { CANONICAL_SITE_URL, PACK_PRICE_LABEL, PACK_SIZE } from "@/lib/config";
+import {
+  CANONICAL_SITE_URL,
+  PACK_PRICE_LABEL,
+  PACK_SIZE,
+  SUPPORT_EMAIL,
+} from "@/lib/config";
 
 const ABOUT_TITLE = "About Subscription X-Ray — Browser Statement Scanner";
 const ABOUT_DESCRIPTION =
@@ -134,6 +139,19 @@ export default function AboutPage() {
                 extraction—including unlocking password-protected bank PDFs via
                 the local PDF worker—strictly inside browser memory, your raw
                 statement file and PDF password stay on your device.
+              </p>
+
+              <h2>Billing &amp; support</h2>
+              <p>
+                Subscription X-Ray is an independent web utility. The{" "}
+                {PACK_PRICE_LABEL} one-time pack for {PACK_SIZE} non-expiring
+                scan credits is processed securely via Cashfree Payments with no
+                recurring billing or hidden renewals.
+              </p>
+              <p>
+                For payment verification, refunds, or account assistance, email{" "}
+                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from
+                your registered account address.
               </p>
 
               <h2>How the ₹69 scan-credit model works</h2>

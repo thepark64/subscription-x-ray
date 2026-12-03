@@ -56,6 +56,7 @@ import {
 import {
   buildSubscriptionSelectionKey,
 } from "@/lib/savingsSummary";
+import { getScannerCreditSummary } from "@/lib/scannerState";
 import { PACK_PRICE_LABEL, PACK_SIZE } from "@/lib/config";
 import { supabase } from "@/lib/supabaseClient";
 import SavingsShareCard from "@/components/SavingsShareCard";
@@ -167,12 +168,14 @@ function writeFallbackEntry(storageKey: string, scanId: string, value: string) {
 export default function Scanner({
   userId,
   credits = 0,
+  hasPriorActivity = false,
   locked,
   paywall,
   onCreditsUpdated,
 }: {
   userId: string;
   credits?: number;
+  hasPriorActivity?: boolean;
   locked: boolean;
   paywall: ReactNode;
   onCreditsUpdated?: (remaining: number) => void;
@@ -809,6 +812,10 @@ export default function Scanner({
   }
 
   const phaseInfo = phase !== "idle" ? PHASE_COPY[phase] : null;
+  const creditSummary = getScannerCreditSummary({
+    credits,
+    hasPriorActivity: hasPriorActivity || pastScans.length > 0,
+  });
   const overviewMonthly = result
     ? result.monthlyTotal
     : pastScans.length > 0
@@ -855,12 +862,14 @@ export default function Scanner({
         <div className="kpi-cell">
           <span className="kpi-label">Available scans</span>
           <strong className={`kpi-value${locked ? " is-muted" : " is-teal"}`}>
-            {credits} {credits === 1 ? "scan" : "scans"}
+            {creditSummary.remainingLabel}
           </strong>
           <span className="kpi-sub">
-            {locked
+            {creditSummary.state === "new_user"
               ? `${PACK_SIZE}-scan pack · ${PACK_PRICE_LABEL} one-time`
-              : "Credits never expire"}
+              : creditSummary.state === "exhausted_credits"
+                ? `Top up ${PACK_SIZE} scans · ${PACK_PRICE_LABEL} one-time`
+                : "Credits never expire"}
           </span>
         </div>
         <div className="kpi-cell">
@@ -905,13 +914,9 @@ export default function Scanner({
               <div className="scan-locked-copy">
                 <div className="scan-locked-title">
                   <LockSimple size={16} aria-hidden="true" />
-                  <h2>You&apos;re out of scans</h2>
+                  <h2>{creditSummary.lockTitle}</h2>
                 </div>
-                <p>
-                  Unlock {PACK_SIZE} scans for {PACK_PRICE_LABEL}, one-time.
-                  Nothing repeats automatically — buy a pack to scan new
-                  statements.
-                </p>
+                <p>{creditSummary.lockDescription}</p>
               </div>
               <div className="scan-locked-cta">{paywall}</div>
             </div>

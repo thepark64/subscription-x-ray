@@ -102,9 +102,10 @@ export default function ContactPage() {
               </div>
               <h1>Contact Subscription X-Ray</h1>
               <p className="guide-summary">
-                Need help with a {PACK_PRICE_LABEL} scan-pack payment, credit
-                balance, CSV/PDF formatting question, or account deletion? Reach
-                us directly by email using the details below.
+                Need help with a Subscription X-Ray {PACK_PRICE_LABEL} scan-pack
+                payment, credit balance, CSV/PDF formatting question, or
+                account deletion? Reach us directly by email using the details
+                below.
               </p>
             </header>
 
@@ -114,7 +115,8 @@ export default function ContactPage() {
                   <h2>Email support</h2>
                   <p>
                     Send support requests from the email address registered on
-                    your Subscription X-Ray account.
+                    your Subscription X-Ray account, including your Cashfree
+                    order ID for any {PACK_PRICE_LABEL} payment queries.
                   </p>
                   <a
                     href={`mailto:${SUPPORT_EMAIL}?subject=Subscription%20X-Ray%20Support`}
