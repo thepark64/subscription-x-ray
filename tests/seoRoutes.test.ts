@@ -162,7 +162,7 @@ describe("SEO metadata routes", () => {
     );
 
     expect(loginMeta.robots).toEqual({ index: false, follow: true });
-    expect(scannerMeta.robots).toEqual({ index: false, follow: true });
+    expect(scannerMeta.robots).toBeUndefined();
     expect(resetMeta.robots).toEqual({ index: false, follow: false });
 
     const routes = [
